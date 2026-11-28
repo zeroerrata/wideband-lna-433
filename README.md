@@ -10,13 +10,20 @@
 <p align="center"><b>Low-noise amplifier for SDR receivers: SMA in, SMA out, 0.1-3 GHz, with a switchable 433.92 MHz SAW filter.</b></p>
 
 <p align="center">
-  <img alt="rev 3" src="https://img.shields.io/badge/release-rev%203-1f6feb">
+  <img alt="rev 4" src="https://img.shields.io/badge/release-rev%204-1f6feb">
   <img alt="KiCad 10" src="https://img.shields.io/badge/KiCad-10-314cb6">
   <img alt="CERN-OHL-P-2.0" src="https://img.shields.io/badge/licence-CERN--OHL--P--2.0-2ea44f">
   <img alt="4 layers" src="https://img.shields.io/badge/layers-4-555">
 </p>
 
-<p align="center"><img src="images/renders/hero_iso_1200.webp" alt="render" width="820"></p>
+<p align="center">
+  <a href="images/renders/hero_iso.png"><img src="images/renders/hero_iso_1200.webp" alt="Wideband LNA 0.1-3 GHz with a 433 MHz SAW filter: 3D render of the board, isometric view" width="820"></a>
+</p>
+
+<p align="center">
+  <a href="images/renders/top.png"><img src="images/renders/top_1200.webp" alt="Wideband LNA 0.1-3 GHz with a 433 MHz SAW filter: 3D render of the board, top side" width="400"></a>
+  <a href="images/renders/bottom.png"><img src="images/renders/bottom_1200.webp" alt="Wideband LNA 0.1-3 GHz with a 433 MHz SAW filter: 3D render of the board, bottom side" width="400"></a>
+</p>
 
 ## About
 
@@ -40,7 +47,7 @@ The RF lines are 50-ohm grounded coplanar waveguide without solder mask on a 4-l
 | Board | 56.0 x 34.0 mm, 4 copper layers, 1.6 mm |
 | Finish | ENIG |
 | Parts | 46 |
-| Release | rev 3, 2026-11-27 |
+| Release | rev 4, 2026-11-28 |
 | Frequency | 0.1-3 GHz (wideband) or 433.92 MHz (SAW) |
 | RF connectors | 2 x edge-launch SMA, 50 ohm |
 | Supply | USB-C 5 V or bias-tee 3.3-5 V on RF OUT |
@@ -65,9 +72,9 @@ RF cascade of the whole board between 50-ohm ports: the routed lines on the real
 
 ## Renders
 
-| Top | Bottom | Low |
-|---|---|---|
-| <img src="images/renders/top_1200.webp" width="300"> | <img src="images/renders/bottom_1200.webp" width="300"> | <img src="images/renders/low_1200.webp" width="300"> |
+<p align="center"><img src="images/renders/low_1200.webp" alt="Wideband LNA 0.1-3 GHz with a 433 MHz SAW filter: 3D render of the board, low-angle view" width="600"></p>
+
+Full resolution: [isometric view](images/renders/hero_iso.png), [top side](images/renders/top.png), [bottom side](images/renders/bottom.png), [low-angle view](images/renders/low.png).
 
 ## Files
 
