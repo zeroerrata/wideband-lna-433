@@ -19,10 +19,11 @@ VIN,power / ground,S1.2,component pad,F,143.5,103.58,0.7
 /RF_SW2,signal,U2.5,component pad,F,133.238,118.0,0.35
 /VBT_L,signal,FB2.2,component pad,F,145.4,115.887,0.425
 /VD_L,signal,FB1.2,component pad,F,141.8,115.887,0.425
+/VOR,signal,D3.3,component pad,F,124.138,109.63,0.6
 Net-(D4-A),signal,D4.2,component pad,F,137.375,109.4,0.425
-Net-(D5-A),signal,D5.2,component pad,F,151.125,109.4,0.425
+Net-(D5-A),signal,R6.2,component pad,F,151.125,107.8,0.425
 Net-(FL1-SHAPE),signal,FL1.7,component pad,F,123.835,120.03,0.3
 Net-(J3-CC1),signal,R2.1,component pad,F,116.2,109.475,0.425
 Net-(J3-CC2),signal,R1.1,component pad,F,113.8,109.475,0.425
 VBT,signal,D3.2,component pad,F,122.263,110.58,0.6
-VD,signal,C15.1,component pad,F,132.3,109.63,0.425
+VD,signal,C15.1,component pad,F,135.65,109.63,0.45

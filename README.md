@@ -10,7 +10,7 @@
 <p align="center"><b>Low-noise amplifier for SDR receivers: SMA in, SMA out, 0.1-3 GHz, with a switchable 433.92 MHz SAW filter.</b></p>
 
 <p align="center">
-  <img alt="rev 4" src="https://img.shields.io/badge/release-rev%204-1f6feb">
+  <img alt="rev 5" src="https://img.shields.io/badge/release-rev%205-1f6feb">
   <img alt="KiCad 10" src="https://img.shields.io/badge/KiCad-10-314cb6">
   <img alt="CERN-OHL-P-2.0" src="https://img.shields.io/badge/licence-CERN--OHL--P--2.0-2ea44f">
   <img alt="4 layers" src="https://img.shields.io/badge/layers-4-555">
@@ -46,8 +46,8 @@ The RF lines are 50-ohm grounded coplanar waveguide without solder mask on a 4-l
 |---|---|
 | Board | 56.0 x 34.0 mm, 4 copper layers, 1.6 mm |
 | Finish | ENIG |
-| Parts | 46 |
-| Release | rev 4, 2026-11-28 |
+| Parts | 51 |
+| Release | rev 5, 2026-12-01 |
 | Frequency | 0.1-3 GHz (wideband) or 433.92 MHz (SAW) |
 | RF connectors | 2 x edge-launch SMA, 50 ohm |
 | Supply | USB-C 5 V or bias-tee 3.3-5 V on RF OUT |
@@ -84,7 +84,7 @@ Full resolution: [isometric view](images/renders/hero_iso.png), [top side](image
 | [`docs/`](docs) | [schematic.pdf](docs/schematic.pdf), [board_layers.pdf](docs/board_layers.pdf), [assembly_top.pdf](docs/assembly_top.pdf) |
 | [`fabrication/`](fabrication) | Gerber and drill files (zip), bill of materials, pick-and-place |
 | [`images/`](images) | renders and copper layer pictures |
-| [`analysis/`](analysis) | simulation and analysis results: bringup, dfm, retpath, sparam, thermal |
+| [`analysis/`](analysis) | simulation and analysis results: bringup, dfm, hotplug, retpath, sparam, thermal |
 
 ## Verification
 
@@ -99,9 +99,11 @@ Full resolution: [isometric view](images/renders/hero_iso.png), [top side](image
 2. For assembly, use `fabrication/bom_jlcpcb.csv` and `fabrication/cpl_jlcpcb.csv` (JLCPCB format) or the KiCad-format `bom.csv` / `pos.csv`.
 3. Check part stock and the footprints against the current data sheets before you order.
 
-## Changes from rev 3
+## Changes from rev 4
 
-- Assembly data only: the JLCPCB placement file turns the red status LED D4 by 0 degrees instead of 180. The LCSC footprint of that LED numbers the anode as pin 1, so the rev 2 and rev 3 files would have had JLCPCB place it reversed (on a board built from them, turn the LED by hand). Copper, parts and BOM are identical to rev 3.
+- USB plug-in inrush reduced: C13 is now 2.2 uF 50 V 0805 and C15 4.7 uF 50 V 0805, so the charge drawn in the first millisecond drops from up to 113 uC to about 40 uC (USB limit 50 uC). The 0805 parts keep more of their capacitance under DC bias, so the LNA supply filter is as good as before.
+- R8, 1 ohm, after the OR diode damps the ring of the cable inductance with the input capacitors at plug-in: the LNA drain voltage now peaks at about 5.1 V, below the SPF5043Z's 5.5 V absolute maximum (rev 4: about 6.5 V on a low-loss cable). Cost: about 55 mV drop at 55 mA. The supply filter also attenuates charger ripple better than rev 4.
+- Three fiducials for assembly, and the ZeroErrata logo on both sides. The RF tracks and RF-band vias are unchanged from rev 4.
 
 ## Known issues
 
@@ -109,6 +111,7 @@ Found by the design review of this release; boards built from these files carry 
 
 - Reflow balance: from rev 3 the small ground pads connect through thermal reliefs; nine 0402 / 0603 parts remain at warning level in the reflow check, so use a profile with a 60-90 s soak at 150-180 C and inspect them.
 - Parts: the B3760 SAW filter is not stocked by JLCPCB / LCSC (solder it by hand or consign it), and the AS179-92LF switches had little authorised stock in 2026. Check both before ordering.
+- Boards of rev 1-4 already built: the LNA drain can ring to about 6.5 V when a low-loss USB cable is plugged in live; plug the cable into the board first and then into the charger, or power the board through the bias-tee.
 
 ## Notes
 
